@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Documents</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Campus Document Management System</h1>
+    <p>Upload College Documents</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="upload.html">Upload</a>
+    <a href="admin.html">Admin</a>
+</nav>
+
+<div class="container">
+    <h2>Upload Document</h2>
+
+    <form id="uploadForm">
+        <input type="text" id="docName"
+            placeholder="Enter Document Name" required>
+
+        <select id="category" required>
+            <option value="">Select Category</option>
+            <option value="Notes">Notes</option>
+            <option value="Assignments">Assignments</option>
+            <option value="Question Papers">Question Papers</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <input type="file" id="fileInput" required>
+
+        <button type="submit">Upload Document</button>
+    </form>
+
+    <h2>Uploaded Documents</h2>
+
+    <input type="text" id="search"
+        placeholder="Search Documents">
+
+    <div id="documentList"></div>
+</div>
+
+<footer>
+    <p>Campus Document Management System</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+document.getElementById("uploadForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    uploadDocument();
+});
+
+document.getElementById("search").addEventListener("input", searchDocuments);
+</script>
+
+</body>
+</html>
