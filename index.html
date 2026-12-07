@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Document Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f0f4f8;
+        }
+
+        header {
+            background: #173b70;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background: #245493;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .container {
+            width: 85%;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #173b70;
+        }
+
+        input, select, button {
+            padding: 12px;
+            margin: 8px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #245493;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #173b70;
+        }
+
+        .document {
+            background: #edf3fa;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        footer {
+            background: #173b70;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Campus Document Management System</h1>
+    <p>Manage College Documents Easily</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#upload">Upload</a>
+    <a href="#documents">Documents</a>
+</nav>
+
+<div class="container" id="home">
+    <h2>Welcome to Campus Document</h2>
+    <p>
+        This system helps students and staff
+        to manage college documents easily.
+    </p>
+</div>
+
+<div class="container" id="upload">
+    <h2>Upload Documents</h2>
+
+    <input type="text" id="docName"
+        placeholder="Enter Document Name">
+
+    <select id="category">
+        <option value="">Select Category</option>
+        <option value="Notes">Notes</option>
+        <option value="Assignments">Assignments</option>
+        <option value="Question Papers">Question Papers</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <input type="file" id="fileInput">
+
+    <button onclick="uploadDocument()">
+        Upload Document
+    </button>
+</div>
+
+<div class="container" id="documents">
+    <h2>Available Documents</h2>
+
+    <input type="text" id="search"
+        placeholder="Search Documents..."
+        oninput="searchDocuments()">
+
+    <div id="documentList">
+        <p>No documents uploaded yet.</p>
+    </div>
+</div>
+
+<footer>
+    <p>Campus Document Management System</p>
+    <p>College Project</p>
+</footer>
+
+<script>
+    let documents = [];
+
+    function uploadDocument() {
+        let name = document.getElementById("docName").value;
+        let category = document.getElementById("category").value;
+        let file = document.getElementById("fileInput").files[0];
+
+        if (name === "" || category === "" || !file) {
+            alert("Please fill all details!");
+            return;
+        }
+
+        documents.push({
+            name: name,
+            category: category,
+            file: file
+        });
+
+        displayDocuments();
+
+        document.getElementById("docName").value = "";
+        document.getElementById("category").value = "";
+        document.getElementById("fileInput").value = "";
+
+        alert("Document added successfully!");
+    }
+
+    function displayDocuments() {
+        let list = document.getElementById("documentList");
+
+        list.innerHTML = "";
+
+        documents.forEach(function(doc) {
+            let div = document.createElement("div");
+            div.className = "document";
+
+            let title = document.createElement("h3");
+            title.textContent = doc.name;
+
+            let category = document.createElement("p");
+            category.textContent = "Category: " + doc.category;
+
+            let link = document.createElement("a");
+            link.textContent = "View / Download Document";
+            link.href = URL.createObjectURL(doc.file);
+            link.download = doc.file.name;
+            link.target = "_blank";
+
+            div.appendChild(title);
+            div.appendChild(category);
+            div.appendChild(link);
+
+            list.appendChild(div);
+        });
+    }
+
+    function searchDocuments() {
+        let value = document.getElementById("search").value.toLowerCase();
+
+        let items = document.querySelectorAll(".document");
+
+        items.forEach(function(item) {
+            item.style.display =
+                item.textContent.toLowerCase().includes(value)
+                ? "block" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>
